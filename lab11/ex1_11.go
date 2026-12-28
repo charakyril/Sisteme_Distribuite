@@ -1,4 +1,3 @@
-// Projected Consensus Algorithm (PCA)
 package main
 
 import "fmt"
@@ -18,7 +17,7 @@ func node(i int, a []float64, b float64, result chan []float64) {
 			ch[i][j] <- x
 		}
 
-		// weighted average: z = x + sum of w_ij * (x_j - x)
+		// z = x + sum of w_ij * (x_j - x)
 		z := append([]float64{}, x...)
 		for _, j := range neighbors[i] {
 			xj := <-ch[j][i]
